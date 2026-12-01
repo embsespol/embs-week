@@ -6,7 +6,7 @@ window.EMBS_CONFIG = {
   supabaseKey: "sb_publishable_EZkedajPE-Z9yu7Q7qNFyQ_DlPYwfQo",
   turnstileSiteKey: "0x4AAAAAAGMr9N3dMXIPnkS4",
   bucket: "contest",
-  // Debe coincidir con contest_open() y cooldown_minutes() del script SQL
-  closesAt: "2026-11-29T23:59:59-05:00",
-  cooldownMinutes: 15
+  // Sin fecha límite (null). Para cerrar el concurso, pon una fecha como
+  // "2026-12-15T23:59:59-05:00" y cambia también contest_open() en Supabase.
+  closesAt: null
 };

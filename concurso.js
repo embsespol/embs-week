@@ -12,7 +12,7 @@
   });
   const store = sb.storage.from(C.bucket);
   const publicUrl = (path) => store.getPublicUrl(path).data.publicUrl;
-  const isOpen = () => Date.now() < Date.parse(C.closesAt);
+  const isOpen = () => !C.closesAt || Date.now() < Date.parse(C.closesAt);
 
   /* ---------- Mensajes ---------- */
   const toastEl = $("[data-toast]");
@@ -379,7 +379,7 @@
   /* ---------- Concurso cerrado ---------- */
   if (!isOpen()) {
     $$("[data-open-upload]").forEach((b) => (b.hidden = true));
-    $("[data-deadline]").textContent = "El concurso cerró el 29 de noviembre. Pronto anunciaremos la foto ganadora en nuestras redes sociales.";
+    $("[data-deadline]").textContent = "El concurso cerró. Pronto anunciaremos la foto ganadora en nuestras redes sociales.";
   }
 
   loadGallery();
